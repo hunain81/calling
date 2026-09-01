@@ -21,13 +21,13 @@ def _vicidial_config() -> dict:
             "url": "https://vici.example.com/agc/api.php",
             "username": "agent-api-user",
             "password": "secret",
-            "source": "dograh",
+            "source": "zen",
         },
         "non_agent_api": {
             "url": "https://vici.example.com/vicidial/non_agent_api.php",
             "username": "lead-api-user",
             "password": "secret",
-            "source": "dograh",
+            "source": "zen",
         },
     }
 
@@ -522,7 +522,7 @@ def _ari_connection(monkeypatch, variables: dict[str, str]):
         organization_id=7,
         telephony_configuration_id=1,
         ari_endpoint="http://asterisk.example.com",
-        app_name="dograh",
+        app_name="zen",
         app_password="secret",
         external_pbx_config=_vicidial_config(),
     )

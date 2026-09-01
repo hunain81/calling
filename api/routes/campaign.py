@@ -560,7 +560,7 @@ async def start_campaign(
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
 
-    # Check Dograh quota before starting campaign (apply per-workflow
+    # Check ZEN Intelligence quota before starting campaign (apply per-workflow
     # model_overrides so we evaluate the keys this campaign will use).
     quota_result = await authorize_workflow_run_start(
         workflow_id=campaign.workflow_id,
@@ -896,7 +896,7 @@ async def resume_campaign(
     if not campaign:
         raise HTTPException(status_code=404, detail="Campaign not found")
 
-    # Check Dograh quota before resuming campaign (apply per-workflow
+    # Check ZEN Intelligence quota before resuming campaign (apply per-workflow
     # model_overrides so we evaluate the keys this campaign will use).
     quota_result = await authorize_workflow_run_start(
         workflow_id=campaign.workflow_id,

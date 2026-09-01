@@ -7,16 +7,16 @@ from pipecat.adapters.services.gemini_live_adapter import GeminiLiveLLMAdapter
 
 from api.services.configuration.registry import ServiceProviders
 from api.services.pipecat.gemini_json_schema_adapter import (
-    DograhGeminiJSONSchemaAdapter,
-    DograhGeminiLiveJSONSchemaAdapter,
+    ZenGeminiJSONSchemaAdapter,
+    ZenGeminiLiveJSONSchemaAdapter,
 )
-from api.services.pipecat.realtime.gemini_live import DograhGeminiLiveLLMService
+from api.services.pipecat.realtime.gemini_live import ZenGeminiLiveLLMService
 from api.services.pipecat.realtime.gemini_live_vertex import (
-    DograhGeminiLiveVertexLLMService,
+    ZenGeminiLiveVertexLLMService,
 )
 from api.services.pipecat.service_factory import (
-    DograhGoogleLLMService,
-    DograhGoogleVertexLLMService,
+    ZenGoogleLLMService,
+    ZenGoogleVertexLLMService,
     create_llm_service_from_provider,
 )
 
@@ -41,7 +41,7 @@ def test_gemini_tools_use_json_schema_parameters_for_external_schemas():
         required=["customerEmail"],
     )
 
-    tools = DograhGeminiJSONSchemaAdapter().to_provider_tools_format(
+    tools = ZenGeminiJSONSchemaAdapter().to_provider_tools_format(
         ToolsSchema(standard_tools=[function_schema])
     )
 
@@ -74,7 +74,7 @@ def test_gemini_tools_use_json_schema_parameters_for_no_argument_tools():
         required=[],
     )
 
-    tools = DograhGeminiJSONSchemaAdapter().to_provider_tools_format(
+    tools = ZenGeminiJSONSchemaAdapter().to_provider_tools_format(
         ToolsSchema(standard_tools=[function_schema])
     )
 
@@ -89,14 +89,14 @@ def test_gemini_tools_use_json_schema_parameters_for_no_argument_tools():
     GenerateContentConfig(tools=tools)
 
 
-def test_google_service_classes_use_dograh_gemini_adapter_class():
-    assert DograhGoogleLLMService.adapter_class is DograhGeminiJSONSchemaAdapter
-    assert DograhGoogleVertexLLMService.adapter_class is DograhGeminiJSONSchemaAdapter
+def test_google_service_classes_use_zen_gemini_adapter_class():
+    assert ZenGoogleLLMService.adapter_class is ZenGeminiJSONSchemaAdapter
+    assert ZenGoogleVertexLLMService.adapter_class is ZenGeminiJSONSchemaAdapter
 
 
-def test_google_llm_service_factory_uses_dograh_service_class():
+def test_google_llm_service_factory_uses_zen_service_class():
     with patch(
-        "api.services.pipecat.service_factory.DograhGoogleLLMService",
+        "api.services.pipecat.service_factory.ZenGoogleLLMService",
     ) as mock_service:
         result = create_llm_service_from_provider(
             provider=ServiceProviders.GOOGLE.value,
@@ -109,9 +109,9 @@ def test_google_llm_service_factory_uses_dograh_service_class():
     assert mock_service.call_args.kwargs["settings"].model == "gemini-3.5-flash"
 
 
-def test_google_vertex_llm_service_factory_uses_dograh_service_class():
+def test_google_vertex_llm_service_factory_uses_zen_service_class():
     with patch(
-        "api.services.pipecat.service_factory.DograhGoogleVertexLLMService",
+        "api.services.pipecat.service_factory.ZenGoogleVertexLLMService",
     ) as mock_service:
         result = create_llm_service_from_provider(
             provider=ServiceProviders.GOOGLE_VERTEX.value,
@@ -128,35 +128,35 @@ def test_google_vertex_llm_service_factory_uses_dograh_service_class():
     assert mock_service.call_args.kwargs["settings"].model == "gemini-2.5-pro"
 
 
-def test_gemini_live_service_classes_use_dograh_gemini_adapter_class():
-    assert DograhGeminiLiveLLMService.adapter_class is DograhGeminiLiveJSONSchemaAdapter
-    # Vertex Live inherits adapter_class from DograhGeminiLiveLLMService via MRO.
+def test_gemini_live_service_classes_use_zen_gemini_adapter_class():
+    assert ZenGeminiLiveLLMService.adapter_class is ZenGeminiLiveJSONSchemaAdapter
+    # Vertex Live inherits adapter_class from ZenGeminiLiveLLMService via MRO.
     assert (
-        DograhGeminiLiveVertexLLMService.adapter_class
-        is DograhGeminiLiveJSONSchemaAdapter
+        ZenGeminiLiveVertexLLMService.adapter_class
+        is ZenGeminiLiveJSONSchemaAdapter
     )
     # The Live adapter must keep upstream's tool-call-to-text conversion for
     # seeded contexts (GeminiLiveLLMAdapter) alongside the JSON Schema fix.
-    assert issubclass(DograhGeminiLiveJSONSchemaAdapter, GeminiLiveLLMAdapter)
-    assert issubclass(DograhGeminiLiveJSONSchemaAdapter, DograhGeminiJSONSchemaAdapter)
+    assert issubclass(ZenGeminiLiveJSONSchemaAdapter, GeminiLiveLLMAdapter)
+    assert issubclass(ZenGeminiLiveJSONSchemaAdapter, ZenGeminiJSONSchemaAdapter)
     assert (
-        DograhGeminiLiveJSONSchemaAdapter.to_provider_tools_format
-        is DograhGeminiJSONSchemaAdapter.to_provider_tools_format
+        ZenGeminiLiveJSONSchemaAdapter.to_provider_tools_format
+        is ZenGeminiJSONSchemaAdapter.to_provider_tools_format
     )
 
 
-def test_vertex_live_inherits_dograh_node_transition_lifecycle():
+def test_vertex_live_inherits_zen_node_transition_lifecycle():
     assert (
-        DograhGeminiLiveVertexLLMService._requires_node_transition_context_aggregation
-        is DograhGeminiLiveLLMService._requires_node_transition_context_aggregation
+        ZenGeminiLiveVertexLLMService._requires_node_transition_context_aggregation
+        is ZenGeminiLiveLLMService._requires_node_transition_context_aggregation
     )
     assert (
-        DograhGeminiLiveVertexLLMService._run_or_defer_function_calls
-        is DograhGeminiLiveLLMService._run_or_defer_function_calls
+        ZenGeminiLiveVertexLLMService._run_or_defer_function_calls
+        is ZenGeminiLiveLLMService._run_or_defer_function_calls
     )
     assert (
-        DograhGeminiLiveVertexLLMService._reconnect_for_node_transition
-        is DograhGeminiLiveLLMService._reconnect_for_node_transition
+        ZenGeminiLiveVertexLLMService._reconnect_for_node_transition
+        is ZenGeminiLiveLLMService._reconnect_for_node_transition
     )
 
 
@@ -173,7 +173,7 @@ def test_gemini_live_config_accepts_json_schema_tools():
         required=["customerEmail"],
     )
 
-    tools = DograhGeminiJSONSchemaAdapter().to_provider_tools_format(
+    tools = ZenGeminiJSONSchemaAdapter().to_provider_tools_format(
         ToolsSchema(standard_tools=[function_schema])
     )
 

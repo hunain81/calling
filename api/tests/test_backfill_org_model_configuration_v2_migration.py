@@ -32,7 +32,7 @@ def _parse_and_compile(value: dict) -> None:
     )
 
 
-def test_dograh_legacy_converts_to_managed_mode():
+def test_zen_legacy_converts_to_managed_mode():
     value = migration.convert_legacy_configuration_to_v2(
         {
             "llm": {"provider": "dograh", "api_key": "mps-key", "model": "default"},
@@ -45,8 +45,8 @@ def test_dograh_legacy_converts_to_managed_mode():
             "stt": {"provider": "dograh", "api_key": "mps-key", "language": "en"},
         }
     )
-    assert value["mode"] == "dograh"
-    assert value["dograh"] == {
+    assert value["mode"] == "zen"
+    assert value["zen"] == {
         "api_key": "mps-key",
         "voice": "aura",
         "speed": 1.2,
@@ -55,7 +55,7 @@ def test_dograh_legacy_converts_to_managed_mode():
     _parse_and_compile(value)
 
 
-def test_dograh_mode_wins_over_byok_sections_and_sanitizes_speed():
+def test_zen_mode_wins_over_byok_sections_and_sanitizes_speed():
     value = migration.convert_legacy_configuration_to_v2(
         {
             "llm": {"provider": "dograh", "api_key": ["mps-key"]},
@@ -63,9 +63,9 @@ def test_dograh_mode_wins_over_byok_sections_and_sanitizes_speed():
             "stt": {"provider": "deepgram", "api_key": "dg-key"},
         }
     )
-    assert value["mode"] == "dograh"
-    assert value["dograh"]["api_key"] == "mps-key"
-    assert value["dograh"]["speed"] == 1.0
+    assert value["mode"] == "zen"
+    assert value["zen"]["api_key"] == "mps-key"
+    assert value["zen"]["speed"] == 1.0
     _parse_and_compile(value)
 
 
@@ -133,9 +133,9 @@ def test_incomplete_pipeline_legacy_is_skipped():
     assert migration.convert_legacy_configuration_to_v2({}) is None
 
 
-def test_dograh_provider_without_single_key_cannot_become_byok():
-    # Multiple dograh keys can't map to managed mode, and BYOK rejects the
-    # dograh provider — the org must be skipped rather than written broken.
+def test_zen_provider_without_single_key_cannot_become_byok():
+    # Multiple zen keys can't map to managed mode, and BYOK rejects the
+    # zen provider — the org must be skipped rather than written broken.
     assert (
         migration.convert_legacy_configuration_to_v2(
             {

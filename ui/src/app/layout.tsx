@@ -30,8 +30,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MCFIT Gym Austria | Powered by ZEHN",
-  description: "Voice AI front desk and receptionist system for MCFIT Gym Austria, powered by ZEHN.",
+  title: "MCFIT Gym Austria | Powered by ZEN Intelligence",
+  description: "Voice AI front desk and receptionist system for MCFIT Gym Austria, powered by ZEN Intelligence.",
 };
 
 export default function RootLayout({

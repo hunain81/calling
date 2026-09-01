@@ -758,7 +758,7 @@ class CustomToolManager:
                                 external_result, properties=properties
                             )
                             # Let VICIdial redirect the customer out of its
-                            # conference before Dograh tears down the local leg.
+                            # conference before ZEN Intelligence tears down the local leg.
                             await asyncio.sleep(_TRANSFER_POST_HANDOFF_DELAY_SECS)
                             await self._engine.end_call_with_reason(
                                 EndTaskReason.END_CALL_TOOL_REASON.value,

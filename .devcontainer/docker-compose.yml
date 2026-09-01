@@ -25,14 +25,14 @@ services:
     networks:
       - app-network
     volumes:
-      - .:/workspaces/dograh:cached
-      - dograh-venv:/workspaces/dograh/venv
-      - dograh-ui-node_modules:/workspaces/dograh/ui/node_modules
-      - dograh-ts-validator-node_modules:/workspaces/dograh/api/mcp_server/ts_validator/node_modules
+      - .:/workspaces/zen:cached
+      - zen-venv:/workspaces/zen/venv
+      - zen-ui-node_modules:/workspaces/zen/ui/node_modules
+      - zen-ts-validator-node_modules:/workspaces/zen/api/mcp_server/ts_validator/node_modules
     ports:
       - "0.0.0.0:3000:3000"
       - "0.0.0.0:8000:8000"
 volumes:
-  dograh-venv:
-  dograh-ui-node_modules:
-  dograh-ts-validator-node_modules:
+  zen-venv:
+  zen-ui-node_modules:
+  zen-ts-validator-node_modules:

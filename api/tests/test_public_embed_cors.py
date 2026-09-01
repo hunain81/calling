@@ -10,7 +10,7 @@ from api.routes.public_embed import PublicEmbedCORSMiddleware, router
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://app.dograh.com"],
+    allow_origins=["https://app.zenintelligence.ai"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

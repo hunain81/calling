@@ -46,7 +46,7 @@ def test_service_factory_tags_success_with_authoritative_ownership():
     assert metadata.error_owner.value == "user"
 
 
-def test_managed_service_constructor_failure_is_attributed_to_dograh(monkeypatch):
+def test_managed_service_constructor_failure_is_attributed_to_zen(monkeypatch):
     captured = []
     monkeypatch.setattr(
         "api.services.pipecat.service_factory.log_failure",
@@ -60,7 +60,7 @@ def test_managed_service_constructor_failure_is_attributed_to_dograh(monkeypatch
         pytest.raises(ValueError),
     ):
         create_llm_service_from_provider(
-            provider="dograh",
+            provider="zen",
             model="gpt-4.1-mini",
             api_key="managed-key",
         )

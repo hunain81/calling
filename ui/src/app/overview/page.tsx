@@ -27,7 +27,7 @@ export default function OverviewPage() {
                         <CardDescription className="text-lg mt-2">
                             {isOSSMode ? (
                                 <>
-                                    Powered by ZEHN for gym front-desk automation, member support, and branch call handling.
+                                    Powered by ZEN Intelligence for gym front-desk automation, member support, and branch call handling.
                                 </>
                             ) : (
                                 "Get started with your gym receptionist workflows"
@@ -83,7 +83,7 @@ export default function OverviewPage() {
                     <CardHeader>
                         <CardTitle>Resources</CardTitle>
                         <CardDescription>
-                            MCFIT Gym Austria operations and receptionist support powered by ZEHN.
+                            MCFIT Gym Austria operations and receptionist support powered by ZEN Intelligence.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>

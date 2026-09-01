@@ -59,8 +59,8 @@ def _response_summary(response_text: str) -> str:
     not worth logging is the block VICIdial appends after it, which repeats the
     API user and the search values it was given:
 
-        ERROR: update_lead NO MATCHES FOUND IN THE SYSTEM: |DOGRAHAPI|1||
-        ERROR: update_lead NO VALID SEARCH METHOD - DOGRAHAPI|LEAD_ID|||
+        ERROR: update_lead NO MATCHES FOUND IN THE SYSTEM: |ZENAPI|1||
+        ERROR: update_lead NO VALID SEARCH METHOD - ZENAPI|LEAD_ID|||
 
     Either ``|`` or `` - `` can introduce that block, so cut at whichever comes
     first and keep only the reason ahead of it.
@@ -83,11 +83,11 @@ class VicidialAdapter(ExternalPBXAdapter):
         self._agent_url = str(agent_api.get("url", "")).strip()
         self._agent_user = str(agent_api.get("username", "")).strip()
         self._agent_password = str(agent_api.get("password", ""))
-        self._agent_source = str(agent_api.get("source", "dograh")).strip()
+        self._agent_source = str(agent_api.get("source", "zen")).strip()
         self._non_agent_url = str(non_agent_api.get("url", "")).strip()
         self._non_agent_user = str(non_agent_api.get("username", "")).strip()
         self._non_agent_password = str(non_agent_api.get("password", ""))
-        self._non_agent_source = str(non_agent_api.get("source", "dograh")).strip()
+        self._non_agent_source = str(non_agent_api.get("source", "zen")).strip()
         self._timeout = aiohttp.ClientTimeout(
             total=min(max(int(config.get("timeout_seconds", 8)), 1), 30)
         )

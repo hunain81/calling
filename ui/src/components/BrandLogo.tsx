@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-// Branded wordmark for the MCFIT / ZEHN test deployment. This avoids relying on
-// the upstream Dograh image assets while keeping the layout consistent.
+// Branded wordmark for the MCFIT / ZEN Intelligence test deployment. This avoids relying on
+// the upstream ZEN Intelligence image assets while keeping the layout consistent.
 export function BrandLogo({
   className,
   inverse = false,
@@ -35,7 +35,7 @@ export function BrandLogo({
     <div className="flex flex-col items-start gap-1">
       <div className={textClasses}>MCFIT</div>
       <div className={cn("text-[10px] font-medium uppercase tracking-[0.28em]", inverse ? "text-zinc-400" : "text-muted-foreground")}>
-        Powered by ZEHN
+        Powered by ZEN Intelligence
       </div>
     </div>
   );

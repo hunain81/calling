@@ -1,4 +1,4 @@
-"""Contracts for PBXs that hand a customer leg to Dograh through Asterisk."""
+"""Contracts for PBXs that hand a customer leg to ZEN Intelligence through Asterisk."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ class ExternalPBXResult:
 
 
 class ExternalPBXAdapter(ABC):
-    """PBX-specific operations; ARI continues to own only Dograh's local leg."""
+    """PBX-specific operations; ARI continues to own only ZEN Intelligence's local leg."""
 
     type: str
     # SIP header namespace this PBX attaches call identity and lead data under.

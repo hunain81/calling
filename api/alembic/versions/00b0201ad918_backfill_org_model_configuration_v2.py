@@ -126,8 +126,12 @@ def convert_legacy_configuration_to_v2(configuration: dict) -> dict | None:
     if dograh_key:
         return {
             "version": 2,
-            "mode": "dograh",
-            "dograh": {
+            # Emits the current provider id. Databases that ran this
+            # migration before the rename still hold "dograh" here; the
+            # later rename migration rewrites those rows, so both paths
+            # converge.
+            "mode": "zen",
+            "zen": {
                 "api_key": dograh_key,
                 "voice": (tts or {}).get("voice") or _DEFAULT_VOICE,
                 "speed": _sanitized_speed(tts),

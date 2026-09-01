@@ -1,4 +1,4 @@
-"""Tests for CAMB AI TTS integration into Dograh.
+"""Tests for CAMB AI TTS integration into ZEN Intelligence.
 
 Covers:
 - CambTTSConfiguration model (defaults, custom values, JSON schema)
@@ -71,7 +71,7 @@ class TestServiceFactoryCamb:
         import sys
 
         # Mock missing modules (custom pipecat fork, not in public pipecat-ai)
-        dograh_modules = [
+        zen_modules = [
             "pipecat.services.dograh",
             "pipecat.services.dograh.llm",
             "pipecat.services.dograh.stt",
@@ -79,7 +79,7 @@ class TestServiceFactoryCamb:
             "pipecat.utils.text.xml_function_tag_filter",
         ]
         mocks = {}
-        for mod in dograh_modules:
+        for mod in zen_modules:
             if mod not in sys.modules:
                 mocks[mod] = MagicMock()
 
