@@ -961,7 +961,32 @@ class DeepgramTTSConfiguration(BaseServiceConfiguration):
             return "aura-2"
 
 
-ELEVENLABS_TTS_MODELS = ["eleven_flash_v2_5"]
+ELEVENLABS_TTS_MODELS = [
+    "eleven_v3_conversational",
+    "eleven_multilingual_v2",
+    "eleven_flash_v2_5",
+]
+
+# Language codes ElevenLabs accepts for multilingual synthesis. Passing this
+# explicitly stops the model guessing the language from the text, which is the
+# main cause of an English-sounding accent on non-English scripts.
+ELEVENLABS_TTS_LANGUAGES = [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "pl",
+    "tr",
+    "ru",
+    "ar",
+    "hi",
+    "ja",
+    "ko",
+    "zh",
+]
 
 
 @register_tts
@@ -974,12 +999,52 @@ class ElevenlabsTTSConfiguration(BaseServiceConfiguration):
     )
     speed: float = Field(default=1.0, ge=0.1, le=2.0, description="Speed of the voice.")
     model: str = Field(
-        default="eleven_flash_v2_5",
+        default="eleven_v3_conversational",
         description="ElevenLabs TTS model.",
         json_schema_extra={
             "examples": ELEVENLABS_TTS_MODELS,
             "allow_custom_input": True,
         },
+    )
+    language: str | None = Field(
+        default=None,
+        description=(
+            "ISO language code for synthesis (e.g. 'de'). Leave blank to let "
+            "ElevenLabs infer it from the text. Set it explicitly for non-English "
+            "agents so the model does not fall back to an English accent."
+        ),
+        json_schema_extra={
+            "examples": ELEVENLABS_TTS_LANGUAGES,
+            "allow_custom_input": True,
+        },
+    )
+    stability: float = Field(
+        default=0.45,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Voice consistency. Lower is more expressive and human; higher is "
+            "flatter and more monotone. 0.35-0.5 suits conversational agents."
+        ),
+    )
+    similarity_boost: float = Field(
+        default=0.75,
+        ge=0.0,
+        le=1.0,
+        description="How closely to match the original voice recording.",
+    )
+    style: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Style exaggeration. Adds expressiveness at some latency cost. "
+            "Keep at 0.0 unless the voice sounds too flat."
+        ),
+    )
+    use_speaker_boost: bool = Field(
+        default=True,
+        description="Boost similarity to the original speaker.",
     )
     base_url: str = Field(
         default="https://api.elevenlabs.io",

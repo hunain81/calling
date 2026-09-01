@@ -623,17 +623,29 @@ def create_tts_service(
         # scheme-less base_url contract.
         _validate_runtime_service_url(user_config.tts.base_url, "base_url")
         elevenlabs_url = _elevenlabs_websocket_url(user_config.tts.base_url)
+        # Voice-character settings are configurable per organisation. Defaults
+        # are kept here so configurations saved before these fields existed keep
+        # working.
+        elevenlabs_settings_kwargs = {
+            "voice": voice_id,
+            "model": user_config.tts.model,
+            "speed": user_config.tts.speed,
+            "stability": getattr(user_config.tts, "stability", None) or 0.45,
+            "similarity_boost": getattr(user_config.tts, "similarity_boost", None)
+            or 0.75,
+            "style": getattr(user_config.tts, "style", None) or 0.0,
+            "use_speaker_boost": getattr(user_config.tts, "use_speaker_boost", True),
+        }
+        # Only pin the language when the operator set one; otherwise let
+        # ElevenLabs infer it, which is the historical behaviour.
+        elevenlabs_language = getattr(user_config.tts, "language", None)
+        if elevenlabs_language:
+            elevenlabs_settings_kwargs["language"] = elevenlabs_language
         return ElevenLabsTTSService(
             reconnect_on_error=False,
             api_key=user_config.tts.api_key,
             url=elevenlabs_url,
-            settings=ElevenLabsTTSSettings(
-                voice=voice_id,
-                model=user_config.tts.model,
-                stability=0.8,
-                speed=user_config.tts.speed,
-                similarity_boost=0.75,
-            ),
+            settings=ElevenLabsTTSSettings(**elevenlabs_settings_kwargs),
             text_filters=[xml_function_tag_filter],
             skip_aggregator_types=["recording_router", "recording"],
             silence_time_s=1.0,
