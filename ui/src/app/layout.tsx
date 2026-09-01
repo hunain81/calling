@@ -30,8 +30,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dograh",
-  description: "Open Source Voice Assistant Workflow Builder",
+  title: "MCFIT Gym Austria | Powered by ZEHN",
+  description: "Voice AI front desk and receptionist system for MCFIT Gym Austria, powered by ZEHN.",
 };
 
 export default function RootLayout({

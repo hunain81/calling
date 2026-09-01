@@ -19,7 +19,7 @@ export default function OverviewPage() {
                     <CardHeader>
                         <CardTitle className="text-3xl">
                             {isOSSMode ? (
-                                "Welcome to Dograh"
+                                "Welcome to MCFIT Gym Austria"
                             ) : (
                                 `Welcome${user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}!`
                             )}
@@ -27,10 +27,10 @@ export default function OverviewPage() {
                         <CardDescription className="text-lg mt-2">
                             {isOSSMode ? (
                                 <>
-                                    Open source alternative to Vapi. Help us support the project by giving us a star on GitHub.
+                                    Powered by ZEHN for gym front-desk automation, member support, and branch call handling.
                                 </>
                             ) : (
-                                "Get started with building voice AI workflows"
+                                "Get started with your gym receptionist workflows"
                             )}
                         </CardDescription>
                     </CardHeader>
@@ -47,15 +47,15 @@ export default function OverviewPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Card>
                         <CardHeader>
-                            <CardTitle>Create and Manage your Voice Agents</CardTitle>
+                            <CardTitle>Manage Your Gym Reception Agents</CardTitle>
                             <CardDescription>
-                                Build powerful AI Voice Agents with our visual editor
+                                Configure AI call handling for memberships, offers, opening hours, and branch questions.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
                             <Button asChild>
                                 <Link href="/workflow">
-                                    Go to Agents
+                                    Open Agents
                                 </Link>
                             </Button>
                         </CardContent>
@@ -63,9 +63,9 @@ export default function OverviewPage() {
 
                     <Card>
                         <CardHeader>
-                            <CardTitle>Configure Services</CardTitle>
+                            <CardTitle>Configure AI Services</CardTitle>
                             <CardDescription>
-                                Set up your AI services like LLM, TTS, and STT providers
+                                Set up the speech, language, and model services behind your receptionist system.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -83,27 +83,27 @@ export default function OverviewPage() {
                     <CardHeader>
                         <CardTitle>Resources</CardTitle>
                         <CardDescription>
-                            Get help and learn more about Dograh
+                            MCFIT Gym Austria operations and receptionist support powered by ZEHN.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="flex flex-wrap gap-4">
                             <Button asChild variant="outline">
                                 <a
-                                    href="https://docs.dograh.com"
+                                    href="#"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Documentation
+                                    Internal Knowledge Base
                                 </a>
                             </Button>
                             <Button asChild variant="outline">
                                 <a
-                                    href="https://github.com/dograh-hq/dograh/issues"
+                                    href="#"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Report an Issue
+                                    Support Desk
                                 </a>
                             </Button>
                         </div>

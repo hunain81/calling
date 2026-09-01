@@ -1,11 +1,7 @@
 import { cn } from "@/lib/utils";
 
-// Reusable Dograh wordmark. Theme-aware by default: the dark logo shows on light
-// surfaces and the light/cream logo shows on dark. Pass `inverse` to force the
-// light logo on an always-dark surface (e.g. the auth brand panel). Pass `mark`
-// to render the square logo mark instead of the full wordmark (e.g. the app
-// sidebar header). Height is controlled by the caller via className (e.g.
-// "h-7"); width stays auto so each lockup keeps its aspect ratio.
+// Branded wordmark for the MCFIT / ZEHN test deployment. This avoids relying on
+// the upstream Dograh image assets while keeping the layout consistent.
 export function BrandLogo({
   className,
   inverse = false,
@@ -15,24 +11,32 @@ export function BrandLogo({
   inverse?: boolean;
   mark?: boolean;
 }) {
+  const textClasses = cn(
+    "select-none font-black tracking-[0.12em]",
+    inverse ? "text-zinc-50" : "text-foreground",
+    className
+  );
+
   if (mark) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/dograh-mark.png" alt="Dograh" className={cn("w-auto select-none", className)} />
+      <div
+        className={cn(
+          "flex h-8 w-8 items-center justify-center rounded-md border border-border/70 bg-emerald-500/15 font-black text-emerald-400 shadow-inner",
+          className
+        )}
+        aria-label="MCFIT"
+      >
+        M
+      </div>
     );
   }
-  if (inverse) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/dograh-logo-inverse.png" alt="Dograh" className={cn("w-auto select-none", className)} />
-    );
-  }
+
   return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dograh-logo.png" alt="Dograh" className={cn("block w-auto select-none dark:hidden", className)} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dograh-logo-inverse.png" alt="Dograh" className={cn("hidden w-auto select-none dark:block", className)} />
-    </>
+    <div className="flex flex-col items-start gap-1">
+      <div className={textClasses}>MCFIT</div>
+      <div className={cn("text-[10px] font-medium uppercase tracking-[0.28em]", inverse ? "text-zinc-400" : "text-muted-foreground")}>
+        Powered by ZEHN
+      </div>
+    </div>
   );
 }
