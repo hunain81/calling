@@ -1,0 +1,21 @@
+# Normalise line endings so a Windows checkout cannot break Linux containers.
+* text=auto
+
+# These run inside Linux images (api/Dockerfile uses start_services_docker.sh
+# as its entrypoint). A CRLF here becomes a bad-interpreter error at runtime,
+# so they must stay LF on every platform.
+*.sh      text eol=lf
+Dockerfile text eol=lf
+*.tpl     text eol=lf
+
+# Windows-only helpers keep CRLF.
+*.ps1     text eol=crlf
+
+# Never touch binaries.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
