@@ -142,6 +142,11 @@ services:
 
   api:
     image: ${REGISTRY:-zenintelligence}/zen-api:latest
+    # No published registry for this fork yet, so build from source. Both
+    # Dockerfiles COPY from the repo root, hence context: .
+    build:
+      context: .
+      dockerfile: api/Dockerfile
     environment:
       # Core application config
       ENVIRONMENT: "${ENVIRONMENT:-local}"
@@ -282,6 +287,9 @@ services:
 
   ui:
     image: ${REGISTRY:-zenintelligence}/zen-ui:latest
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
     environment:
       # Bind the Next.js standalone server to all interfaces
       HOSTNAME: "0.0.0.0"
