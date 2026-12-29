@@ -1,223 +1,109 @@
-# ZEN Intelligence
+# ZEHN Intelligence
 
-<p align="center">
-  <a href="https://www.producthunt.com/products/zen">
-    <img src="https://img.shields.io/badge/Product%20Hunt-%231%20Product%20of%20the%20Day-DA552F?style=for-the-badge&logo=producthunt&logoColor=white" alt="ZEN Intelligence: #1 Product of the Day on Product Hunt">
-  </a>
-</p>
+**Self-hosted voice AI agents for phone and web.** Build a conversational agent
+in a visual workflow editor, connect it to a phone number, and run it on
+infrastructure you control — with the LLM, speech-to-text and text-to-speech
+providers you choose.
 
-**The open-source, self-hostable alternative to Vapi & Retell** — build production voice agents with a visual workflow builder, test them in minutes, and let AI coding assistants help design and edit them through MCP.
+---
 
-<p align="center">
-  <a href="https://app.zenintelligence.ai">
-    <img src="https://img.shields.io/badge/▶_Try_the_Cloud-app.zenintelligence.ai-2563eb?style=for-the-badge" alt="Try the Cloud">
-  </a>
-  &nbsp;
-  <a href="#-get-started">
-    <img src="https://img.shields.io/badge/⚡_Self--host_in_60s-One_command-111827?style=for-the-badge" alt="Self-host in 60s">
-  </a>
-  &nbsp;
-  <a href="https://join.slack.com/t/zen-intelligence-community/shared_invite/zt-3zjb5vwvl-j7hRz3_F1SOn5cH~jm5f5g">
-    <img src="https://img.shields.io/badge/💬_Join_Slack-Community-4A154B?style=for-the-badge&logo=slack" alt="Join Slack">
-  </a>
-</p>
+> **About this repository**
+>
+> ZEHN Intelligence is built on Dograh, an open-source voice AI platform
+> released by Zansat Technologies Private Limited under the BSD 2-Clause
+> licence. Attribution and the upstream licence text are
+> in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); retaining that file is a
+> condition of use, not a courtesy.
+>
+> Awards, community links, funding claims and press coverage that belong to the
+> upstream project have been removed from this README. They are Dograh's record,
+> not ZEHN Intelligence's, and repeating them here would be a
+> misrepresentation. See [docs/brand-checklist.md](docs/brand-checklist.md) for
+> the remaining places upstream branding still leaks through, and what still
+> needs deciding.
 
-<p align="center">
-  <a href="https://docs.zenintelligence.ai">📖 Docs</a> &nbsp;·&nbsp;
-  <a href="LICENSE">📜 BSD 2-Clause</a> &nbsp;·&nbsp;
-  <a href="README.zh-CN.md">🌐 中文</a> &nbsp;·&nbsp;
-  <a href="README.ja-JP.md">🌐 日本語</a>
-</p>
+---
 
-<p align="center">
-  <img src="docs/images/hero.gif" alt="ZEN Intelligence in action — build a workflow, launch a voice agent, talk to it" width="80%">
-</p>
+## What it does
 
-- **100% open source**, self-hostable — no vendor lock-in, unlike Vapi or Retell
-- **Full control & transparency** — every line of code is open, with flexible LLM / TTS / STT integration
-- **Maintained by YC alumni and exit founders**, committed to keeping voice AI open
+- **Visual workflow builder** — start nodes, agent nodes, global instructions,
+  transitions, tool calls and end-call outcomes, edited on a canvas
+- **Test before you ship** — talk to the agent in the browser (Test Audio) or
+  iterate on prompts in text (Test Chat), replaying and editing turns
+- **Phone and web** — inbound and outbound calls over Twilio, Vonage, Telnyx,
+  Plivo, Vobiz, Cloudonix or Asterisk ARI; or an embeddable web widget
+- **Bring your own models** — any LLM / TTS / STT provider, swapped per workflow
+- **Post-call integrations** — webhooks with durable retry, LLM quality review
+  (QA nodes), knowledge bases, and scheduling via
+  [Cal.com](docs/integrations/calcom.mdx)
+- **Built for agents** — an MCP server so Claude Code, Codex or Cursor can
+  inspect and edit workflows directly
+- **Self-hosted** — one Docker Compose stack; your infrastructure, your data
 
-<p align="center">
-  <a href="https://www.producthunt.com/products/zen?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-zen-3" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1217382&theme=light&period=daily&t=1786607298379" alt="ZEN Intelligence - The open source VAPI alternative | Product Hunt" width="250" height="54"></a>
-  &nbsp;
-  <a href="https://trendshift.io/repositories/31007" target="_blank"><img src="https://trendshift.io/api/badge/repositories/31007" alt="zen-hq%2Fzen | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-  <br />
-  <a href="https://www.producthunt.com/products/zen?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-zen-3" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1217382&theme=light&period=weekly&t=1786966826740" alt="ZEN Intelligence - The open source VAPI alternative | Product Hunt" width="250" height="54"></a>
-  &nbsp;
-  <a href="https://www.producthunt.com/products/zen?embed=true&utm_source=badge-top-post-topic-badge&utm_medium=badge&utm_campaign=badge-zen-3" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-topic-badge.svg?post_id=1217382&theme=neutral&period=weekly&topic_id=267&t=1786969133488" alt="ZEN Intelligence - The open source VAPI alternative | Product Hunt" width="250" height="54"></a>
-</p>
+## Requirements
 
-## 🎥 Featured
+- Docker and Docker Compose
+- ~4 GB RAM free for the running stack (more to build images from source)
+- A public hostname or a tunnel if you want inbound phone calls to reach it
 
-<div align="center">
-  <a href="https://www.youtube.com/watch?v=xD9JEvfCH9k">
-    <img src="https://img.youtube.com/vi/xD9JEvfCH9k/maxresdefault.jpg" alt="ZEN Intelligence featured by Better Stack" width="80%" style="border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
-  </a>
-  <br>
-  <em>Featured by <strong>Better Stack</strong> — a hands-on look at ZEN Intelligence</em>
-</div>
-
-<details>
-<summary>📺 Prefer a 2-minute product walkthrough? Click here.</summary>
-
-<div align="center">
-  <a href="https://youtu.be/9gPneyf9M9w">
-    <img src="docs/images/video_thumbnail_1.png" alt="Watch ZEN Intelligence Demo Video" width="70%" style="border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
-  </a>
-</div>
-
-</details>
-
-## ⚖️ ZEN Intelligence vs Vapi vs Retell
-
-An honest comparison on the axes that matter most to teams evaluating voice AI platforms.
-
-|  | **ZEN Intelligence** | **Vapi** | **Retell** |
-|---|---|---|---|
-| **License** | BSD 2-Clause (open source) | Proprietary | Proprietary |
-| **Self-hostable** | ✅ Yes — one Docker command | ❌ SaaS only | ❌ SaaS only |
-| **Pricing** | Free (self-host) · usage-based (cloud) | Per-minute SaaS | Per-minute SaaS |
-| **Bring your own LLM / STT / TTS** | ✅ Any provider, or use ZEN Intelligence's stack | Configurable within their integrations | Configurable within their integrations |
-| **Source-level customization** | ✅ Every line is yours to modify | ❌ Closed source | ❌ Closed source |
-| **Data residency** | Your infra, your rules | Their cloud | Their cloud |
-| **Vendor lock-in** | None | Full | Full |
-
-
-## 🚀 Get Started
-
-##### Download and setup ZEN Intelligence on your Local Machine
-
-> **Note**
-> We collect anonymous usage data to improve the product. You can opt out by setting `ENABLE_TELEMETRY=false` before running the startup script.
-
-> **Note**
-> If you wish to run the platform on a remote server instead, checkout our [Documentation](https://docs.zenintelligence.ai/deployment/docker#option-2:-remote-server-deployment)
+## Running it
 
 ```bash
-curl -o docker-compose.yaml https://raw.githubusercontent.com/zen-intelligence/mcfit-voice/main/docker-compose.yaml && curl -o start_docker.sh https://raw.githubusercontent.com/zen-intelligence/mcfit-voice/main/scripts/start_docker.sh && chmod +x start_docker.sh && ./start_docker.sh
+docker compose up -d
 ```
 
-> **⚡ Prefer an AI agent to set it up for you?**
-> If you use **Claude Code** or **Codex**, install the official [ZEN Intelligence setup skill](https://github.com/zen-intelligence/zen-plugins) and let your agent handle installation, configuration, and troubleshooting — it detects your OS, picks the right deploy path, runs ZEN Intelligence's own setup scripts, and verifies the result.
->
-> ```text
-> # In Claude Code
-> /plugin marketplace add zen-intelligence/zen-plugins
-> /plugin install zen@zen
-> ```
->
-> Then start a new session and ask it to _"set up ZEN Intelligence"_ (or run `/zen-setup`). Codex is supported too — see the [plugin repo](https://github.com/zen-intelligence/zen-plugins#install).
+Then open <http://localhost:3010>.
 
-> **Note**
-> First startup may take 2-3 minutes to download all images. Once running, open http://localhost:3010 to create your first AI voice assistant!
-> For common issues and solutions, see 🔧 **[Troubleshooting](docs/getting-started/troubleshooting.mdx)**.
+First start pulls several images and can take a few minutes. See
+[docs/getting-started/troubleshooting.mdx](docs/getting-started/troubleshooting.mdx)
+when something does not come up.
 
-### 🎙️ Your First Voice Bot
+For a deployment that has to receive inbound calls from a carrier, the stack
+needs a stable public hostname. A Cloudflare **quick** tunnel gets a new
+hostname on every restart and will silently break inbound calls — see the named
+tunnel runbook in `growth/research/platform-gaps.md` before putting a client on
+it.
 
-1. Open [http://localhost:3010](http://localhost:3010) in your browser.
-2. Pick **Inbound** or **Outbound**, name your bot (e.g. _Lead Qualification_), and describe the use case in 5–10 words (e.g. _Screen insurance form submissions for purchase intent_).
+### Your first agent
+
+1. Open <http://localhost:3010>.
+2. Pick **Inbound** or **Outbound**, name the agent, and describe the use case
+   in a line or two (e.g. *screen insurance form submissions for purchase
+   intent*).
 3. Click **Test Agent**.
-4. Use **Test Audio** to talk to your agent in the browser, or **Test Chat** to iterate faster in text. In Test Chat, you can edit or replay user turns and ZEN Intelligence will regenerate the agent's replies and node transitions from that point.
+4. Use **Test Audio** to talk to it, or **Test Chat** to iterate faster in text.
 
-> 🔑 **No API keys needed.** ZEN Intelligence ships with auto-generated keys and its own LLM / TTS / STT stack. Connect your own keys for LLM, TTS, STT, or Telephony (e.g. Twilio, Vonage, Telnyx) anytime.
+## Repository layout
 
-> **Featured On & Community Validation:** ZEN Intelligence was named **[#1 Product of the Day on Product Hunt](https://www.producthunt.com/products/zen)**.
+| Path | What it is |
+| --- | --- |
+| `api/` | FastAPI backend, workflow engine, telephony, integrations |
+| `api/services/integrations/` | The integration plugin seam — see [the guide](docs/developer/adding-an-integration.md) |
+| `ui/` | Next.js frontend |
+| `pipecat/` | Vendored voice pipeline |
+| `docs/` | Mintlify documentation source |
+| `sdk/` | Python and Node client SDKs |
+| `docker-compose.yaml` | The full stack: api, ui, postgres, redis, minio, cloudflared |
 
-## Build Agents with MCP
+## Rebranding a deployment
 
-ZEN Intelligence ships with an MCP server, so coding agents can work directly inside your ZEN Intelligence workspace.
+Product name, tagline, description and the copyright line are centralised in
+[`ui/src/constants/branding.ts`](ui/src/constants/branding.ts) and driven by
+`NEXT_PUBLIC_BRAND_*` environment variables. These are inlined at build time, so
+changing them requires rebuilding the UI image — it is not a runtime switch, and
+it is not yet per-tenant. See [docs/white-label.md](docs/white-label.md) for what
+per-organization branding would take.
 
-Connect Codex, Claude Code, Cursor, or any MCP client to inspect existing agents, search ZEN Intelligence docs, fetch node schemas, create new workflows, and save draft edits from natural language.
+Logo geometry, colour tokens and the `/public` assets are not yet
+environment-driven; the same document lists them.
 
-When asking your coding agent to build a voice agent, share a short script for
-the use case instead of only a one-line prompt. Include the agent persona, call
-flow, rules, objection handling, success criteria, and a sample conversation if
-you have one.
+## Documentation
 
-See the [MCP guide](https://docs.zenintelligence.ai/integrations/mcp) to connect your assistant.
+The documentation source is in [`docs/`](docs/). It is not currently published
+to a public host — every in-product "Docs" link points at a domain that does not
+resolve until `NEXT_PUBLIC_DOCS_URL` is set to one you own.
 
-## Features
+## Licence
 
-### Voice Agent Builder
-
-- Visual workflow builder with start nodes, agent nodes, global instructions, tools, transitions, and end-call outcomes
-- Test Agent panel with **Test Audio** for browser voice testing and **Test Chat** for fast prompt iteration
-- QA node, knowledge bases, webhooks, embeds, and tool calling for production workflows
-
-### Voice & Telephony
-
-- Built-in telephony integrations including Twilio, Vonage, Telnyx, Plivo, Vobiz, Cloudonix, and Asterisk ARI
-- Human handoff with call transfer on supported telephony providers
-- Bring your own LLM, TTS, STT, and telephony providers; store artifacts in bundled MinIO or AWS/S3-compatible storage
-
-### Developer Experience
-
-- One-command Docker setup for self-hosting
-- Python backend and modular provider architecture for customization
-- Python and Node SDKs for programmatic agent creation and outbound calls
-
-## Deployment Options
-
-### Local Development
-
-Refer [Local Setup](https://docs.zenintelligence.ai/contribution/setup)
-
-### Self-Hosted Deployment
-
-For detailed deployment instructions including remote server setup with HTTPS, see our [Docker Deployment Guide](https://docs.zenintelligence.ai/deployment/docker#option-2-remote-server-deployment).
-
-### Cloud Version
-
-Visit [https://www.zenintelligence.ai](https://www.zenintelligence.ai/) for our managed cloud offering.
-
-## 📚Documentation
-
-You can go to [https://docs.zenintelligence.ai](https://docs.zenintelligence.ai/) for our documentation.
-
-## 📦 SDKs
-
-- **Python SDK** — [pypi.org/project/zen-sdk](https://pypi.org/project/zen-sdk/)
-- **Node SDK** — [npmjs.com/package/@zen-intelligence/sdk](https://www.npmjs.com/package/@zen-intelligence/sdk)
-
-## 🤝Community & Support
-
-> 👋 **Coming from the Better Stack video?** Drop your use case in our [pinned GitHub Discussion](https://github.com/orgs/zen-hq/discussions/291) — we read every reply and the founders personally onboard early adopters.
-
-- **Slack** — the cornerstone of ZEN Intelligence contributions. Connect with maintainers, discuss features before coding, get help with setup, and stay current on contribution sprints.
-- **GitHub Discussions** — share use cases, ask questions, swap workflow recipes.
-- **GitHub Issues** — report bugs or request features.
-
-👉 Join us → [ZEN Intelligence Community Slack](https://join.slack.com/t/zen-intelligence-community/shared_invite/zt-3zjb5vwvl-j7hRz3_F1SOn5cH~jm5f5g)
-
-## 🙌 Contributing
-
-We love contributions! ZEN Intelligence is 100% open source and we intend to keep it that way.
-
-### Getting Started
-
-- Fork the repository
-- Create your feature branch (git checkout -b feature/AmazingFeature)
-- Commit your changes (git commit -m 'Add some AmazingFeature')
-- Push to the branch (git push origin feature/AmazingFeature)
-- Open a Pull Request
-
-## ⭐ Star History
-
-<img src="docs/images/star-history.png" alt="ZEN Intelligence star history" width="80%">
-
-## 📄 License
-
-ZEN Intelligence is licensed under the [BSD 2-Clause License](LICENSE)- the same license as projects that were used in building ZEN Intelligence, ensuring compatibility and freedom to use, modify, and distribute.
-
-## 🏢 About
-
-Built with ❤️ by **ZEN Intelligence** (Zansat Technologies Private Limited)
-Founded by YC alumni and exit founders committed to keeping voice AI open and accessible to everyone.
-
-<br><br><br>
-
-  <p align="center">
-    <a href="https://github.com/zen-intelligence/mcfit-voice">⭐ Star us on GitHub</a> |
-    <a href="https://app.zenintelligence.ai">☁️ Try Cloud Version</a> |
-    <a href="https://join.slack.com/t/zen-intelligence-community/shared_invite/zt-3zjb5vwvl-j7hRz3_F1SOn5cH~jm5f5g">💬 Join Slack</a>
-  </p>
+BSD 2-Clause — see [LICENSE](LICENSE) and
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
